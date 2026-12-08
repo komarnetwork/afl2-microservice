@@ -1,0 +1,52 @@
+/* Sumber Tailwind. Dikompilasi saat docker build menjadi public/styles.css.
+   Tailwind hanya membaca views.js, dan hanya membuat CSS untuk class yang dipakai di sana. */
+@import "tailwindcss" source(none);
+@source "./views.js";
+
+/* Font disimpan di dalam image (public/fonts), jadi tetap tampil tanpa internet. */
+@font-face {
+  font-family: "Big Shoulders Stencil";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/big-shoulders-stencil-latin-800-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/barlow-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-latin-600-normal.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-stencil: "Big Shoulders Stencil", "Arial Narrow", sans-serif;
+
+  --color-ink: #14213d;            /* teks utama & tombol */
+  --color-container-blue: #1e56a0; /* dinding web1 */
+  --color-signal-yellow: #e8b500;  /* dinding web2 */
+  --color-alarm: #b3261e;          /* pesan error */
+  --color-go: #2e6f47;             /* pesan berhasil */
+}
+
+/* Dinding peti kemas: rusuk vertikal bergelombang di atas warna container. */
+@utility wall {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 24px,
+    rgb(0 0 0 / 0.14) 24px 30px,
+    rgb(0 0 0 / 0.06) 30px 50px,
+    rgb(255 255 255 / 0.12) 50px 54px,
+    transparent 54px 64px
+  );
+}
